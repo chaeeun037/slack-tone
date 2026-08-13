@@ -1,0 +1,12 @@
+{
+  "name": "slack-tone",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "collect": "node --env-file=.env collect.js",
+    "filter": "node --env-file=.env filter.js",
+    "extract": "node --env-file=.env extract-style.js",
+    "gen": "node --env-file=.env generate.js"
+  }
+}
