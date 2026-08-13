@@ -12,9 +12,13 @@ if (messages.length < 30) {
 
 // 길이대별로 골고루 샘플링 — 짧은 답장 습관과 긴 설명 습관을 둘 다 잡기 위함
 function stratifiedSample(msgs, n) {
-  const sorted = [...msgs].sort((a, b) => a.text.length - b.text.length);
-  const third = Math.floor(sorted.length / 3);
-  const buckets = [sorted.slice(0, third), sorted.slice(third, third * 2), sorted.slice(third * 2)];
+  // 개수 3등분이 아니라 절대 길이 기준 — 분포가 짧은 쪽에 쏠려 있어서 개수로 나누면
+  // 긴 메시지(상위 5%)가 어느 버킷에서도 대표로 안 뽑힌다
+  const buckets = [
+    msgs.filter((m) => m.text.length < 30),
+    msgs.filter((m) => m.text.length >= 30 && m.text.length < 140),
+    msgs.filter((m) => m.text.length >= 140),
+  ];
   const per = Math.ceil(n / 3);
   const pick = (arr, k) => [...arr].sort(() => Math.random() - 0.5).slice(0, k);
   return buckets.flatMap((b) => pick(b, per)).slice(0, n);
